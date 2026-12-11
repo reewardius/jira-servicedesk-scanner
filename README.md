@@ -127,20 +127,6 @@ python3 jsm_scanner.py --env --scan-secrets \
 
 Findings show where the secret was found, for example `Description`, `Comment 3 (internal)`, `Field: customfield_10001`, or `Attachment: archive.zip/config/settings.py`.
 
-## Security considerations
-
-- **Reports contain the secrets in plain text.** Store them securely, limit who can access them, and delete them after remediation.
-- **Rotate every exposed credential.** Scanning finds secrets but does not invalidate them.
-- Do not commit `.env`, reports or tokens to version control. Add them to `.gitignore`:
-  ```gitignore
-  .env
-  *.xlsx
-  *.json
-  .jira_scanner_*
-  ```
-- Email notifications send the secrets to the requests' authors. Use `--notify-domain` to limit recipients.
-- Use a token from an account with the minimum access needed.
-
 ## Limitations
 
 - Requests not visible to the token's account are skipped and reported as errors. The total count is only as complete as the account's permissions.
