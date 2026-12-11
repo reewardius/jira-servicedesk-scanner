@@ -1,0 +1,1 @@
+# jira-servicedesk-scanner
